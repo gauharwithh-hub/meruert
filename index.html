@@ -54,7 +54,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 #song em{font-style:normal;font-weight:800;background:linear-gradient(145deg,#fff,#cfd8e8);color:#0a1630;border-radius:99px;padding:10px 18px}
 @keyframes up{from{opacity:0;transform:translate(-50%,20px)}}
 footer{padding-bottom:110px!important}
-#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;min-height:44px;padding:8px 18px}
+#mute{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;min-height:44px;padding:8px 18px}
 @keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
 #clock{display:flex;gap:10px}
 #clock div{padding:14px 10px 8px;width:clamp(80px,22vw,106px);border-radius:22px}
@@ -343,8 +343,16 @@ if(!reduce)requestAnimationFrame(loop);
 
 /* countdown + envelope opening */
 const pad=v=>String(v).padStart(2,'0');let opened=false,ready=false;
-const aud=$('aud');
-function startAudio(){if(!aud)return;aud.play().then(()=>{$('mute').hidden=false}).catch(()=>{})}
+let ac,master,playing=false,stopT;
+const NOTE={D:293.66,E:329.63,Fs:369.99,G:392,A:440,B:493.88,C5:523.25,D5:587.33};
+const tune=[['D',.75],['D',.25],['E',1],['D',1],['G',1],['Fs',2],['D',.75],['D',.25],['E',1],['D',1],['A',1],['G',2],['D',.75],['D',.25],['D5',1],['B',1],['G',1],['Fs',1],['E',2],['C5',.75],['C5',.25],['B',1],['G',1],['A',1],['G',3]];
+const bass=[['G',3],['D',3],['D',3],['G',3],['G',3],['C5',3],['G',3],['D',3],['G',3]];
+function bell(f,t,v,d){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*3.01;const g2=ac.createGain();g2.gain.value=.18;o2.connect(g2).connect(g);o.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d)}
+function musicBox(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);
+ const beat=.46;let t=ac.currentTime+.15;
+ for(let r=0;r<2;r++){let bt=t+beat;for(const[n,b]of tune){bell(NOTE[n]*2,t,.32,1.6);t+=b*beat}for(const[n,b]of bass){bell(NOTE[n]/2,bt,.16,2.4);bt+=b*beat}t+=beat}
+ playing=true;$('mute').hidden=false;$('mute').textContent='Stop music';clearTimeout(stopT);stopT=setTimeout(()=>{$('mute').hidden=true;playing=false},(t-ac.currentTime)*1000)}catch(e){}}
+function startAudio(){musicBox()}
 function open(){if(opened)return;opened=true;startAudio();setTimeout(()=>{$('song').hidden=false},1600);$('lock').classList.add('gone');setTimeout(()=>burst(300),500)}
 function itsTime(){ready=true;$('lockH').innerHTML='It\'s time, <span>Meruert</span>';$('lockP').textContent='Tap the envelope to open your surprise';$('clock').hidden=true;document.querySelector('.seal').classList.add('pulse')}
 function tick(){if(opened||ready)return;const ms=TARGET-Date.now();
@@ -354,7 +362,7 @@ function tick(){if(opened||ready)return;const ms=TARGET-Date.now();
  setTimeout(tick,1000)}
 tick();addEventListener('hashchange',()=>{if(location.hash==='#open')open()});
 let taps=0,tt;document.querySelector('.seal').addEventListener('click',()=>{if(ready){open();return}taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5)open()});
-if(aud)$('mute').addEventListener('click',()=>{if(aud.paused){aud.play();$('mute').textContent='Pause'}else{aud.pause();$('mute').textContent='Play'}});
+$('mute').addEventListener('click',()=>{if(playing&&master){master.gain.setTargetAtTime(0,ac.currentTime,.05);playing=false;$('mute').textContent='Play again'}else{musicBox()}});
 }
 </script>
 </body>
