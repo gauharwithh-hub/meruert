@@ -356,12 +356,11 @@ function startAudio(){musicBox()}
 function open(){if(opened)return;opened=true;startAudio();setTimeout(()=>{$('song').hidden=false},1600);$('lock').classList.add('gone');setTimeout(()=>burst(300),500)}
 function itsTime(){ready=true;$('lockH').innerHTML='It\'s time, <span>Meruert</span>';$('lockP').textContent='Tap the envelope to open your surprise';$('clock').hidden=true;document.querySelector('.seal').classList.add('pulse')}
 function tick(){if(opened||ready)return;const ms=TARGET-Date.now();
- if(location.hash==='#open'){open();return}
  if(ms<=0){itsTime();return}
  const t=Math.floor(ms/1000);$('ch').textContent=pad(Math.floor(t/3600));$('cm').textContent=pad(Math.floor(t%3600/60));$('cs').textContent=pad(t%60);
  setTimeout(tick,1000)}
-tick();addEventListener('hashchange',()=>{if(location.hash==='#open')open()});
-let taps=0,tt;document.querySelector('.seal').addEventListener('click',()=>{if(ready){open();return}taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5)open()});
+tick();
+document.querySelector('.seal').addEventListener('click',()=>{if(ready)open()});
 $('mute').addEventListener('click',()=>{if(playing&&master){master.gain.setTargetAtTime(0,ac.currentTime,.05);playing=false;$('mute').textContent='Play again'}else{musicBox()}});
 }
 </script>
