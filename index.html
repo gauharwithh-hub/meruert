@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy birthday, Meruert</title>
+<meta name="claude:search" content="An elegant birthday website for Meruert on a deep blue Japanese-style winter night with a moon, a snowy mountain, plum blossoms with frosted glass cards, light blue accents and falling snow: a countdown to midnight, a cake whose candles you tap to blow out, greetings in five languages including Japanese, a sky of stars that each reveal a wish, playful phone messages from drama characters, and a wax-sealed envelope with a letter from her sister. An animated birthday e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4f6fb;--soft:#d4def0c4;--acc:#bfe0ff;--blush:#ffc6e2;--edge:#dfe6f540;--serif:'Cormorant Garamond',Georgia,serif;--hand:'Dancing Script',cursive;--jp:'Shippori Mincho',serif}
+.jp{font-family:var(--jp);font-weight:500;color:var(--soft);letter-spacing:.12em}
+*{box-sizing:border-box;min-width:0}
+html{background:#02050d}
+body{margin:0;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.skybg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 12% 0%,#7f93bd30,transparent 70%),radial-gradient(55% 40% at 95% 25%,#c8d4ea2e,transparent 70%),radial-gradient(70% 50% at 50% 110%,#ff9bd022,transparent 70%),linear-gradient(170deg,#02050d,#060f22 45%,#0c1a36)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,7vw,50px)}
+.kick .jp{font-size:16px;text-shadow:none}
+.kick{font-family:var(--hand);font-size:24px;color:var(--acc);margin:0 0 4px;text-shadow:0 0 18px #bfe0ff55}
+section{padding:72px 16px;position:relative}
+.wrap{max-width:1000px;margin:0 auto;position:relative;z-index:2}
+.glass{background:linear-gradient(160deg,#e6ecf824,#ffffff0a);border:1px solid var(--edge);border-radius:28px;box-shadow:inset 0 1px 0 #ffffff66,0 18px 50px #00000040;backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{background:linear-gradient(145deg,#fff,#cfd8e8);color:#0a1630;border:0;border-radius:999px;padding:13px 26px;font-weight:800;min-height:50px;box-shadow:0 10px 30px #00000040,inset 0 1px 0 #fff}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:1}#fx{z-index:30}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="skybg"></div>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
+<button id="mute" class="btn" hidden>Pause</button>
+<a id="song" class="glass" href="https://open.spotify.com/track/7A5wLWFB6m3n7gZ4Fg1Z1r" target="_blank" rel="noopener" hidden><span class="note">♪</span><span><b>Your song from Gauhar</b><small>Summer Eyes · OHYUL</small></span><em>Play</em></a>
+
+<style>
+#lock{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px;background:radial-gradient(60% 40% at 12% 0%,#7f93bd30,transparent 70%),radial-gradient(70% 50% at 50% 110%,#ff9bd020,transparent 70%),linear-gradient(170deg,#02050d,#071229 55%,#0e1f40);transition:opacity 1.2s,visibility 1.2s}
+#lock.gone{opacity:0;visibility:hidden}
+#lock h1{font-size:clamp(40px,10vw,64px);font-style:italic}
+#lock h1 span{font-family:var(--hand);font-style:normal;color:var(--acc);text-shadow:0 0 22px #bfe0ff66}
+#lock p{margin:0;color:var(--soft);max-width:30ch}
+.seal{width:min(150px,38vw);filter:drop-shadow(0 18px 30px #0008);animation:bob 3s ease-in-out infinite;cursor:pointer}
+.seal.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 30px #bfe0ff)}}
+#song{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:99px;color:var(--ink);text-decoration:none;width:min(92vw,360px);background:linear-gradient(160deg,#1a2a52e0,#0a1430e8);animation:up .8s ease}
+#song[hidden]{display:none}
+#song .note{font-size:22px;color:var(--acc)}
+#song span:nth-child(2){flex:1;line-height:1.25}
+#song b{display:block;font-size:15px}#song small{color:var(--soft);font-size:13px}
+#song em{font-style:normal;font-weight:800;background:linear-gradient(145deg,#fff,#cfd8e8);color:#0a1630;border-radius:99px;padding:10px 18px}
+@keyframes up{from{opacity:0;transform:translate(-50%,20px)}}
+footer{padding-bottom:110px!important}
+#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;min-height:44px;padding:8px 18px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+#clock{display:flex;gap:10px}
+#clock div{padding:14px 10px 8px;width:clamp(80px,22vw,106px);border-radius:22px}
+#clock b{display:block;font:600 clamp(38px,10vw,56px)/1 var(--serif);color:var(--acc);font-variant-numeric:tabular-nums}
+#clock span{font-size:13px;color:var(--soft);font-weight:700}
+</style>
+<div id="lock" aria-live="polite">
+  <svg class="seal" viewBox="0 0 160 120" aria-hidden="true">
+    <rect x="6" y="10" width="148" height="104" rx="10" fill="#f1f6ff"/>
+    <path d="M6 18l74 52 74-52" fill="none" stroke="#cddbf0" stroke-width="4"/>
+    <circle cx="80" cy="68" r="24" fill="#1f3d73"/><circle cx="80" cy="68" r="17" fill="none" stroke="#bfe0ff" stroke-width="1.6"/>
+    <text x="80" y="77" text-anchor="middle" font-family="Dancing Script,cursive" font-size="26" fill="#bfe0ff">M</text>
+  </svg>
+  <h1 id="lockH">For <span>Meruert</span></h1>
+  <p class="jp" style="font-size:18px">もうすぐ…</p>
+  <p id="lockP">A little surprise is waiting. It opens at exactly midnight.</p>
+  <div id="clock">
+    <div class="glass"><b id="ch">00</b><span>hours</span></div>
+    <div class="glass"><b id="cm">00</b><span>minutes</span></div>
+    <div class="glass"><b id="cs">00</b><span>seconds</span></div>
+  </div>
+</div>
+
+<style>
+#hero{position:relative;min-height:100svh;padding:54px 16px 60px;text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.moon{position:absolute;left:6%;top:60px;width:clamp(90px,16vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffdf4,#e9eefc 60%,#c9d6f2);box-shadow:0 0 60px 18px #bfe0ff30,0 0 140px 50px #bfe0ff18;opacity:.9}
+.branch{position:absolute;right:-20px;top:-10px;width:clamp(200px,40vw,340px);pointer-events:none;filter:drop-shadow(0 6px 14px #0006)}
+.tate{position:absolute;right:18px;top:200px;writing-mode:vertical-rl;font-size:20px;margin:0;opacity:.75}
+@media(max-width:700px){.tate{display:none}}
+.fuji{position:absolute;left:0;bottom:0;width:100%;height:clamp(120px,22vw,220px);z-index:0;pointer-events:none}
+.jpline{display:block;font-size:18px;margin-top:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#hero h1{font-style:italic;font-size:clamp(34px,8vw,58px);text-shadow:0 2px 24px #0006}
+#hero h1 .nm{display:block;font-family:var(--hand);font-style:normal;font-weight:700;font-size:2em;color:var(--acc);text-shadow:0 0 26px #bfe0ff66;margin-top:4px}
+.pill{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:7px 16px;border-radius:99px;font-weight:800;font-size:15px}
+.pill b{color:var(--acc)}
+.stage{position:relative;width:min(440px,94vw);margin:26px auto 0}
+.glow{position:absolute;left:50%;top:38%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#cfe6ff55,transparent 60%);transition:opacity 1s}
+.dark .glow{opacity:.15}
+#cake{position:relative;width:100%;display:block;touch-action:manipulation}
+.flame{cursor:pointer;transform-origin:center bottom;transform-box:fill-box;animation:fl .45s ease-in-out infinite alternate}
+.flame.out{opacity:0;transition:opacity .4s}
+@keyframes fl{from{transform:scale(1) rotate(-4deg)}to{transform:scale(.88,1.14) rotate(4deg)}}
+.ctl{margin-top:18px;padding:16px 20px 20px;width:min(440px,94vw)}
+#hint{margin:0 0 12px;font-weight:700;min-height:1.6em}
+</style>
+<header id="hero">
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="branch" viewBox="0 0 300 220" aria-hidden="true"><path d="M300 30C240 40 200 70 150 80S70 110 20 170M190 66c-10-20-6-38 8-52M120 90c4 22 0 40-18 56M240 44c14 14 18 32 12 50" fill="none" stroke="#2a1a2e" stroke-width="6" stroke-linecap="round"/><g id="bl"></g></svg>
+  <p class="tate jp" aria-hidden="true">お誕生日おめでとう</p>
+  <svg class="fuji" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200V150L180 120 330 140 470 40Q500 22 530 40L680 130 820 110 1000 140V200z" fill="#0b1836"/><path d="M470 40Q500 22 530 40L585 74 560 68 540 82 515 66 495 80 470 68 448 76z" fill="#e8f0fb"/><path d="M0 200V170L240 150 420 175 620 155 820 170 1000 160V200z" fill="#071027"/></svg>
+  <div class="wrap">
+    <h1>Happy birthday,<span class="nm">Meruert</span></h1>
+    <span class="jpline jp">お誕生日おめでとう</span>
+    <span class="pill glass">17 December · <b id="ageTxt"></b></span>
+    <div class="stage">
+      <div class="glow"></div>
+      <svg id="cake" viewBox="0 0 400 360" role="img" aria-label="A three-tier birthday cake with candles"></svg>
+    </div>
+    <div class="ctl glass" style="margin-inline:auto">
+      <p id="hint">Tap the flames to make your wishes</p>
+      <button class="btn" id="blow">Blow out all the candles</button>
+    </div>
+  </div>
+</header>
+
+<style>
+#hello{text-align:center}
+.hcard{padding:34px 20px 26px;max-width:760px;margin:0 auto}
+#big{font-family:var(--serif);font-weight:600;font-size:clamp(34px,7.5vw,62px);line-height:1.1;min-height:2.3em;display:grid;place-items:center;color:var(--ink);transition:opacity .5s,transform .5s}
+#big.fade{opacity:0;transform:translateY(10px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chips button{border:1px solid var(--edge);background:#ffffff14;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700}
+.chips button[aria-pressed=true]{background:linear-gradient(145deg,#fff,#cfd8e8);color:#0a1630;border-color:#fff}
+</style>
+<section id="hello">
+  <div class="wrap">
+    <p class="kick">in every language we know <span class="jp">· 言葉</span></p>
+    <div class="hcard glass">
+      <div id="big" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#sky{text-align:center}
+#sky p.lead{color:var(--soft);max-width:44ch;margin:12px auto 0}
+.field{position:relative;margin:28px auto 0;max-width:900px;aspect-ratio:16/10}
+@media(max-width:600px){.field{aspect-ratio:3/4}}
+.star{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;display:grid;place-items:center}
+.star svg{width:28px;height:28px;fill:var(--acc);filter:drop-shadow(0 0 10px #bfe0ff);animation:tw 2.4s ease-in-out infinite alternate;transition:transform .3s}
+@keyframes tw{to{opacity:.55}}
+.star:hover svg{transform:scale(1.25)}
+.star.seen svg{fill:#fff;filter:drop-shadow(0 0 12px #ffc6e2)}
+.wcard{max-width:560px;margin:22px auto 0;padding:22px 22px 16px}
+#wish{min-height:2.6em;margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(26px,5.2vw,34px);line-height:1.2;color:var(--ink);display:grid;place-items:center}
+#count{color:var(--soft);font-size:15px;margin:8px 0 0;font-weight:700}
+</style>
+<section id="sky">
+  <div class="wrap">
+    <p class="kick"><span id="skyKick"></span> <span class="jp">· 願い</span></p>
+    <h2>A sky full of wishes</h2>
+    <p class="lead">Every star is holding one wish for your new year. Tap them all.</p>
+    <div class="field" id="field"></div>
+    <div class="wcard glass">
+      <p id="wish" aria-live="polite">Tap a star…</p>
+      <p id="count"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+#guests{text-align:center}
+.phone{max-width:410px;margin:30px auto 0;border-radius:44px;padding:16px 14px 20px;text-align:start;border:1px solid var(--edge);background:linear-gradient(160deg,#0c1530e6,#050a18f0);box-shadow:0 30px 80px #000a,inset 0 1px 0 #ffffff40}
+.bar{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding:0 10px 14px;font-weight:700}
+.msg{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.msg.in{opacity:1;transform:none}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 21px var(--serif);color:#fff;box-shadow:inset 0 1px 0 #ffffff60}
+.who{font-weight:800;font-size:15px}.who small{font-weight:600;color:var(--soft);margin-left:6px}
+.bub{background:#ffffff16;border:1px solid #ffffff18;border-radius:4px 18px 18px 18px;padding:11px 14px;margin-top:4px;font-size:15.5px;line-height:1.5}
+.typing{display:inline-flex;gap:4px;padding:4px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px);opacity:.4}}
+.twist{margin:18px 6px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,#ffc6e230,#bfe0ff30);border:1px solid var(--edge);font-weight:700;text-align:center;opacity:0;transition:opacity .8s}
+.twist.in{opacity:1}
+</style>
+<section id="guests">
+  <div class="wrap">
+    <p class="kick">special guests 🌚 <span class="jp">· 特別ゲスト</span></p>
+    <h2>Your dramas called.<br>They have something to say.</h2>
+    <div class="phone">
+      <div class="bar"><span>00:00</span><span>3 new messages</span></div>
+      <div id="chat"></div>
+      <p class="twist" id="twist">Plot twist: none of them love you as much as your sister does.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#letter{text-align:center;padding-bottom:100px}
+.env{position:relative;width:min(540px,94vw);margin:36px auto 0;aspect-ratio:1.45;perspective:1200px}
+.back,.front{position:absolute;inset:0;border-radius:14px}
+.back{background:#b9cde9}
+.front{background:linear-gradient(160deg,#f1f6ff,#dbe7f8);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3;box-shadow:0 30px 60px #0008}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;background:#e8f0fb;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:4}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.wax{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);z-index:5;width:76px;height:76px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 35%,#3f6fb5,#16305f);box-shadow:0 6px 16px #0007;font:700 32px var(--hand);color:var(--acc);transition:opacity .4s}
+.env.open .wax{opacity:0;pointer-events:none}
+.paper{position:absolute;left:6%;right:6%;top:8%;bottom:4%;z-index:2;background:#f7faff;color:#1d2f55;border-radius:10px;padding:18px 20px;text-align:start;overflow:hidden;transition:transform .8s .5s ease;font:italic 600 26px var(--serif)}
+.env.open .paper{transform:translateY(-62%)}
+.letter-full{display:none;background:#f7faff;color:#1a2a4a;border-radius:24px;max-width:640px;margin:-30px auto 0;padding:clamp(24px,5vw,44px);text-align:start;box-shadow:0 30px 70px #000a;position:relative;z-index:6}
+.letter-full p{margin:0 0 14px}
+.letter-full .to{font:italic 600 30px var(--serif);color:#3d6fb0}
+.letter-full.show{display:block;animation:rise .8s ease}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.sign{font:italic 600 30px var(--serif);color:#3d6fb0;margin-top:20px}
+.tap{color:var(--soft);margin-top:18px;font-weight:700}
+</style>
+<section id="letter">
+  <div class="wrap">
+    <p class="kick">sealed with love <span class="jp">· 手紙</span></p>
+    <h2>A letter from your big sister</h2>
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="paper">Меруууу,</div>
+      <div class="front"></div><div class="flap"></div>
+      <button class="wax" id="wax" aria-label="Open the letter">M</button>
+    </div>
+    <p class="tap" id="tapTxt">Tap the seal to open</p>
+    <div class="letter-full" id="full">
+      <p class="to">Меруууу, туған күніңмен 🤍</p>
+      <p>Мен сені қаааатты жақсы көремін. Сен ақылдыыы, сұлууу, керемеееет қызсың, бірақ бастысы, қандай болсаң да — әрдайым менің кішкентай сіңлімсің.</p>
+      <p>Бәрі жақсы емес кездерде менің жанымда өзіңді жақсы сезінесің деп үміттенемін.</p>
+      <p class="to" style="margin-top:6px">Туған күніңмеееен!</p>
+      <div class="sign">Әпкең, Гауһар</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{text-align:center;padding:40px 16px 70px;position:relative;z-index:2}
+.hanko{width:64px;height:64px;margin:0 auto 18px;border:3px solid #d8434f;border-radius:10px;color:#d8434f;font:700 36px/58px var(--jp);transform:rotate(-6deg);background:#d8434f14}
+footer b{display:block;font:600 clamp(44px,10vw,72px)/1 var(--serif);color:var(--acc);margin-bottom:8px;text-shadow:0 0 24px #bfe0ff55}
+footer p{margin:0 0 22px;font:700 26px var(--hand);color:var(--blush)}
+</style>
+<footer>
+  <div class="hanko" aria-hidden="true">祝</div>
+  <b>17.12.2026</b>
+  <p>made with love, all the way from Astana</p>
+  <button class="btn" id="again">More confetti</button>
+</footer>
+
+<script>
+{
+const AGE=16;
+const TARGET=new Date('2026-12-16T19:00:00Z'); // 17 Dec 00:00 Astana (UTC+5)
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('ageTxt').textContent=`sweet ${AGE}`;
+$('skyKick').textContent=`${AGE} stars for ${AGE} years`;
+
+/* blossoms */
+const bl=[[150,80],[190,62],[240,44],[120,92],[70,128],[198,30],[110,140],[256,80],[30,162]];
+$('bl').innerHTML=bl.map(([x,y],i)=>{const r=i%3?9:12;let p='';for(let k=0;k<5;k++){const a=k*72*Math.PI/180;p+=`<circle cx="${(x+Math.sin(a)*r*.62).toFixed(1)}" cy="${(y-Math.cos(a)*r*.62).toFixed(1)}" r="${r*.55}" fill="${i%2?'#ffd1e3':'#ffb6d2'}"/>`}return p+`<circle cx="${x}" cy="${y}" r="${r*.28}" fill="#f6c96a"/>`}).join('');
+/* cake */
+const svg=$('cake');
+const drip=(x,y,w,c)=>{let d=`M${x} ${y}h${w}v10`;for(let i=w;i>0;i-=w/8){const h=8+((i*7)%14);d+=`q-${w/32} ${h} -${w/16} 0t-${w/16} 0`}return`<path d="${d}z" fill="${c}"/>`};
+let s=`<ellipse cx="200" cy="344" rx="190" ry="14" fill="#00000035"/>
+<ellipse cx="200" cy="336" rx="178" ry="14" fill="#f1f6ff"/>
+<rect x="44" y="250" width="312" height="86" rx="14" fill="#f3b6cc"/>${drip(44,250,312,'#f6faff')}
+<rect x="44" y="306" width="312" height="7" fill="#8fb8e8"/>
+<rect x="84" y="178" width="232" height="76" rx="12" fill="#dcebff"/>${drip(84,178,232,'#f3b6cc')}
+<rect x="84" y="230" width="232" height="6" fill="#8fb8e8"/>
+<rect x="124" y="114" width="152" height="68" rx="12" fill="#bfe0ff"/>${drip(124,114,152,'#f6faff')}`;
+for(let i=0;i<30;i++){const t=i%3,x=[60,98,138][t]+((i*53)%[280,204,124][t]),y=[276,206,152][t]+((i*17)%[20,14,12][t]);s+=`<circle cx="${x}" cy="${y}" r="2.2" fill="${['#f6faff','#8fb8e8','#c2457a'][i%3]}"/>`}
+const n=AGE,w=136/(n-1);
+for(let i=0;i<n;i++){const x=132+i*w,h=30+((i%3)*7),y=114-h;
+ s+=`<rect x="${x-2.5}" y="${y}" width="5" height="${h}" rx="2" fill="${i%2?'#f6faff':'#8fb8e8'}"/>
+ <g class="flame"><circle cx="${x}" cy="${y-10}" r="11" fill="transparent"/><path d="M${x} ${y-20}c6 7 6 13 0 17c-6-4-6-10 0-17z" fill="#ffb04a"/><path d="M${x} ${y-12}c2.6 3.5 2.6 6 0 8c-2.6-2-2.6-4.5 0-8z" fill="#fff4c0"/></g>`}
+svg.innerHTML=s;
+let left=n;const stage=document.querySelector('.stage');
+function out(f){if(f.classList.contains('out'))return;f.classList.add('out');left--;
+ $('hint').textContent=left?`${left} more to go…`:'All your wishes are on their way';
+ if(!left){stage.classList.add('dark');burst(260)}}
+svg.addEventListener('click',e=>{const f=e.target.closest('.flame');if(f)out(f)});
+$('blow').addEventListener('click',()=>svg.querySelectorAll('.flame').forEach((f,i)=>setTimeout(()=>out(f),i*70)));
+
+/* greetings */
+const langs=[['Туған күніңмен, Меруерт!','Қазақша'],['С днём рождения, Меруерт!','Русский'],['Joyeux anniversaire, Meruert !','Français'],['Happy birthday, Meruert!','English'],['お誕生日おめでとう、メルエルト！','日本語']];
+let li=0,timer;
+$('chips').innerHTML=langs.map((l,i)=>`<button data-i="${i}" aria-pressed="false">${l[1]}</button>`).join('');
+function show(i){li=i;const b=$('big');b.classList.add('fade');
+ setTimeout(()=>{b.textContent=langs[i][0];b.classList.remove('fade')},250);
+ document.querySelectorAll('#chips button').forEach((c,j)=>c.setAttribute('aria-pressed',j===i))}
+function auto(){clearInterval(timer);timer=setInterval(()=>show((li+1)%langs.length),3000)}
+$('chips').addEventListener('click',e=>{const c=e.target.closest('button');if(c){show(+c.dataset.i);auto()}});
+show(0);auto();
+
+/* wish stars */
+const wishes=['Health that never lets you down','Laughter that makes your stomach hurt','Friends who truly see you','Courage to try new things','Good grades, without too much stress','Cozy evenings with endless cups of tea','A heart that stays soft and strong','Adventures you will tell stories about','Peace on the hard days','Someone always saving you the last sweet','Dreams that grow bigger every year','Mornings that start with good news','Kindness coming back to you twice','Snowy walks and warm hands','Confidence to be exactly yourself','A whole year of your favourite moments'];
+const pos=[[14,22],[33,12],[52,24],[71,10],[88,26],[22,44],[42,40],[62,46],[80,42],[10,66],[30,70],[50,62],[70,72],[90,64],[38,88],[64,90]];
+const sp='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9l-5.5 4.8L18.2 21 12 17.3 5.8 21l1.7-7.2L2 9l7.1-.9z"/></svg>';
+const N=Math.min(AGE,16);
+$('field').innerHTML=wishes.slice(0,N).map((w,i)=>`<button class="star" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%" aria-label="Wish ${i+1}">${sp}</button>`).join('');
+const seen=new Set();const upd=()=>$('count').textContent=`${seen.size} of ${N} wishes found`;upd();
+$('field').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const i=+b.dataset.i;
+ b.classList.add('seen');seen.add(i);$('wish').textContent=wishes[i];upd();
+ if(seen.size===N){$('wish').textContent='Every wish is yours now';burst(200)}});
+
+/* drama guests */
+const guests=[
+ ['Sang Yan','The First Frost','S','linear-gradient(135deg,#4a4e66,#15161f)','I don\'t usually do this. … Fine. Happy birthday, Meruert. Eat properly, sleep on time, and if anyone gives you trouble this year, just send me their name.'],
+ ['Lu Xixiao','Never-Ending Summer','L','linear-gradient(135deg,#f0a27a,#3d6fb0)','Summers end. Your glow doesn\'t. Happy birthday. Stay a little bit wild, and never say sorry for being yourself.'],
+ ['Chen Yanzhou','Sunshine Through the Rain','C','linear-gradient(135deg,#9fc8e8,#6a5fb8)','Even when it rains, the sun is still out somewhere. Today, it\'s you. Happy birthday, Meruert.']
+];
+const chat=$('chat');
+chat.innerHTML=guests.map(([n,d,l,bg])=>`<div class="msg"><div class="av" style="background:${bg}">${l}</div><div><div class="who">${n}<small>${d}</small></div><div class="bub"><span class="typing"><i></i><i></i><i></i></span></div></div></div>`).join('');
+const msgs=[...chat.querySelectorAll('.msg')];let played=false;
+function play(){if(played)return;played=true;
+ msgs.forEach((m,i)=>{setTimeout(()=>m.classList.add('in'),i*2600);setTimeout(()=>{m.querySelector('.bub').textContent=guests[i][4]},i*2600+(reduce?0:1500))});
+ setTimeout(()=>$('twist').classList.add('in'),msgs.length*2600+400)}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){play();io.disconnect()}},{threshold:.35});
+io.observe($('guests'));
+
+/* letter */
+$('wax').addEventListener('click',()=>{$('env').classList.add('open');$('tapTxt').textContent='';
+ setTimeout(()=>{$('full').classList.add('show');$('full').scrollIntoView({behavior:'smooth',block:'center'})},1300)});
+$('again').addEventListener('click',()=>burst(220));
+
+/* snow + confetti */
+const sc=$('snow'),fx=$('fx'),sx=sc.getContext('2d'),fc=fx.getContext('2d');
+let W,H;const size=()=>{W=sc.width=fx.width=innerWidth;H=sc.height=fx.height=innerHeight};size();addEventListener('resize',size);
+const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,v:.25+Math.random()*.6,p:Math.random()*6}));
+let bits=[];
+function burst(k){if(reduce)return;const cols=['#bfe0ff','#ffc6e2','#f4f6fb','#8fb8e8','#ff9bd0'];
+ for(let i=0;i<k;i++){const side=i%2;bits.push({x:side?W*.15:W*.85,y:H*.6,vx:(side?1:-1)*(3+Math.random()*9),vy:-8-Math.random()*12,a:Math.random()*6,s:5+Math.random()*6,c:cols[i%5],life:190})}}
+function loop(t){
+ sx.clearRect(0,0,W,H);
+ for(const [i,f] of flakes.entries()){f.y+=f.v/H;f.x+=Math.sin(t/1500+f.p)*.0003;if(f.y>1){f.y=0;f.x=Math.random()}sx.beginPath();if(i%5===0){sx.fillStyle='#ffc1d8d0';sx.ellipse(f.x*W,f.y*H,f.r*2.2,f.r*1.2,t/900+f.p,0,7)}else{sx.fillStyle='#ffffffc0';sx.arc(f.x*W,f.y*H,f.r,0,7)}sx.fill()}
+ fc.clearRect(0,0,W,H);bits=bits.filter(b=>b.life-->0);
+ for(const b of bits){b.vy+=.3;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.a+=.18;fc.save();fc.translate(b.x,b.y);fc.rotate(b.a);fc.fillStyle=b.c;fc.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);fc.restore()}
+ requestAnimationFrame(loop)}
+if(!reduce)requestAnimationFrame(loop);
+
+/* countdown + envelope opening */
+const pad=v=>String(v).padStart(2,'0');let opened=false,ready=false;
+const aud=$('aud');
+function startAudio(){if(!aud)return;aud.play().then(()=>{$('mute').hidden=false}).catch(()=>{})}
+function open(){if(opened)return;opened=true;startAudio();setTimeout(()=>{$('song').hidden=false},1600);$('lock').classList.add('gone');setTimeout(()=>burst(300),500)}
+function itsTime(){ready=true;$('lockH').innerHTML='It\'s time, <span>Meruert</span>';$('lockP').textContent='Tap the envelope to open your surprise';$('clock').hidden=true;document.querySelector('.seal').classList.add('pulse')}
+function tick(){if(opened||ready)return;const ms=TARGET-Date.now();
+ if(location.hash==='#open'){open();return}
+ if(ms<=0){itsTime();return}
+ const t=Math.floor(ms/1000);$('ch').textContent=pad(Math.floor(t/3600));$('cm').textContent=pad(Math.floor(t%3600/60));$('cs').textContent=pad(t%60);
+ setTimeout(tick,1000)}
+tick();addEventListener('hashchange',()=>{if(location.hash==='#open')open()});
+let taps=0,tt;document.querySelector('.seal').addEventListener('click',()=>{if(ready){open();return}taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5)open()});
+if(aud)$('mute').addEventListener('click',()=>{if(aud.paused){aud.play();$('mute').textContent='Pause'}else{aud.pause();$('mute').textContent='Play'}});
+}
+</script>
+</body>
+</html>
